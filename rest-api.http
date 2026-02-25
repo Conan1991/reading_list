@@ -1,0 +1,186 @@
+### ============================
+### USER SERVICE (port 8081)
+### ============================
+
+### Create user
+POST http://localhost:8081/api/users
+Content-Type: application/json
+
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "secret123"
+}
+
+> {%
+    client.global.set("userId", response.body.id);
+%}
+
+### Get user by ID
+GET http://localhost:8081/api/users/{{userId}}
+
+### Get user DTO (inter-service endpoint)
+GET http://localhost:8081/api/users/{{userId}}/dto
+
+### Get all users
+GET http://localhost:8081/api/users
+
+### Update user (stub)
+PUT http://localhost:8081/api/users/{{userId}}
+Content-Type: application/json
+
+{
+  "username": "johndoe_updated"
+}
+
+### Delete user (stub)
+DELETE http://localhost:8081/api/users/{{userId}}
+
+### User profile (stub)
+GET http://localhost:8081/api/users/{{userId}}/profile
+
+### Swagger UI
+GET http://localhost:8081/swagger-ui/index.html
+
+### ============================
+### CATALOG SERVICE (port 8082)
+### ============================
+
+### Create book (stub)
+POST http://localhost:8082/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "description": "A Handbook of Agile Software Craftsmanship"
+}
+
+### Get all books (returns empty list)
+GET http://localhost:8082/api/books
+
+### Get book by ID (stub)
+GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001
+
+### Create edition (stub)
+POST http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001/editions
+Content-Type: application/json
+
+{
+  "language": "en",
+  "isbn": "978-0132350884",
+  "pageCount": 464,
+  "publisher": "Prentice Hall",
+  "format": "PAPERBACK"
+}
+
+### Get editions (returns empty list)
+GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001/editions
+
+### Swagger UI
+GET http://localhost:8082/swagger-ui/index.html
+
+### ============================
+### SHELF SERVICE (port 8083)
+### ============================
+
+### Create shelf (FULLY IMPLEMENTED — calls user-service to validate userId)
+POST http://localhost:8083/api/shelves
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "name": "Favourites",
+  "description": "My favourite books",
+  "isPublic": true
+}
+
+> {%
+    client.global.set("shelfId", response.body.id);
+%}
+
+### Create sub-shelf (child of the shelf above)
+POST http://localhost:8083/api/shelves
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "name": "Programming",
+  "description": "Programming books",
+  "parentId": "{{shelfId}}",
+  "isPublic": true
+}
+
+### Get shelf by ID
+GET http://localhost:8083/api/shelves/{{shelfId}}
+
+### Get user's shelves
+GET http://localhost:8083/api/shelves/user/{{userId}}
+
+### Create shelf with non-existent user (should return 404)
+POST http://localhost:8083/api/shelves
+Content-Type: application/json
+
+{
+  "userId": "00000000-0000-0000-0000-000000000999",
+  "name": "Will Fail",
+  "description": "This should fail because user does not exist"
+}
+
+### Swagger UI
+GET http://localhost:8083/swagger-ui/index.html
+
+### ============================
+### LIBRARY SERVICE (port 8084)
+### ============================
+
+### Add book to library (stub)
+POST http://localhost:8084/api/user-books
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "editionId": "00000000-0000-0000-0000-000000000001",
+  "status": "WANT_TO_READ"
+}
+
+### Get user's books (returns empty list)
+GET http://localhost:8084/api/user-books/user/{{userId}}
+
+### Create reading session (stub)
+POST http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/sessions
+Content-Type: application/json
+
+{
+  "startedAt": "2025-01-01",
+  "finishedAt": "2025-01-15",
+  "rating": 9,
+  "notes": "Great read"
+}
+
+### Get reading sessions (returns empty list)
+GET http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/sessions
+
+### Log reading progress (stub)
+POST http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/progress
+Content-Type: application/json
+
+{
+  "pagesRead": 50,
+  "notes": "Finished chapter 3"
+}
+
+### Get progress (returns empty list)
+GET http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/progress
+
+### Swagger UI
+GET http://localhost:8084/swagger-ui/index.html
+
+### ============================
+### INTEGRATION TEST SCENARIO
+### ============================
+### 1. Run "Create user" (saves userId)
+### 2. Run "Create shelf" (uses userId, saves shelfId)
+### 3. Run "Create sub-shelf" (uses userId + shelfId)
+### 4. Run "Get user's shelves" to verify
+### 5. Run "Create shelf with non-existent user" to verify error handling

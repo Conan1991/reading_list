@@ -1,0 +1,83 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reading_list
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: reading_list
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U reading_list -d reading_list" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - reading-list
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MODULE_NAME: user-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reading_list
+      SPRING_DATASOURCE_USERNAME: reading_list
+      SPRING_DATASOURCE_PASSWORD: 123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - reading-list
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MODULE_NAME: catalog-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reading_list
+      SPRING_DATASOURCE_USERNAME: reading_list
+      SPRING_DATASOURCE_PASSWORD: 123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - reading-list
+
+  shelf-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MODULE_NAME: shelf-service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reading_list
+      SPRING_DATASOURCE_USERNAME: reading_list
+      SPRING_DATASOURCE_PASSWORD: 123
+      SERVICES_USER_URL: http://user-service:8081
+    depends_on:
+      postgres:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+    networks:
+      - reading-list
+
+volumes:
+  postgres-data:
+
+networks:
+  reading-list:
+    driver: bridge

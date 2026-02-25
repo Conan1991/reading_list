@@ -1,0 +1,9 @@
+.git
+.idea
+*.iml
+*.iws
+*.ipr
+target/
+loadtest-results/
+*.pdf
+*.bin
