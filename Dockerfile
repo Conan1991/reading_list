@@ -7,7 +7,6 @@ COPY shared/pom.xml shared/
 COPY user-service/pom.xml user-service/
 COPY catalog-service/pom.xml catalog-service/
 COPY shelf-service/pom.xml shelf-service/
-COPY library-service/pom.xml library-service/
 
 RUN mvn dependency:go-offline -B -pl ${MODULE_NAME} -am
 

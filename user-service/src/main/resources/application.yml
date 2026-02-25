@@ -17,6 +17,8 @@ spring:
       hibernate:
         format_sql: true
         default_schema: user_schema
+  liquibase:
+    liquibase-schema: user_schema
 
 springdoc:
   api-docs:

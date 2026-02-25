@@ -3,4 +3,4 @@ databaseChangeLog:
       id: 0.0.1
       author: v.doronin
   - include:
-      file: 001-create-tables.sql
+      file: db/changes/sql/001-create-tables.sql
