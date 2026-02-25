@@ -5,7 +5,7 @@ CREATE SCHEMA IF NOT EXISTS user_schema;
 --rollback DROP SCHEMA IF EXISTS user_schema;
 
 --changeset reading-list:001-create-users
-CREATE TABLE users
+CREATE TABLE user_schema.users
 (
     id            UUID PRIMARY KEY,
     username      VARCHAR(50)  NOT NULL,
@@ -19,12 +19,12 @@ CREATE TABLE users
     CONSTRAINT uk_users_email UNIQUE (email)
 );
 
-CREATE INDEX idx_users_email ON users (email);
-CREATE INDEX idx_users_username ON users (username);
---rollback DROP TABLE users;
+CREATE INDEX idx_users_email ON user_schema.users (email);
+CREATE INDEX idx_users_username ON user_schema.users (username);
+--rollback DROP TABLE user_schema.users;
 
 --changeset reading-list:001-create-user-profiles
-CREATE TABLE user_profiles
+CREATE TABLE user_schema.user_profiles
 (
     id           UUID PRIMARY KEY,
     user_id      UUID      NOT NULL,
@@ -34,6 +34,6 @@ CREATE TABLE user_profiles
     created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uk_user_profiles_user_id UNIQUE (user_id),
-    CONSTRAINT fk_user_profiles_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    CONSTRAINT fk_user_profiles_user FOREIGN KEY (user_id) REFERENCES user_schema.users (id) ON DELETE CASCADE
 );
---rollback DROP TABLE user_profiles;
+--rollback DROP TABLE user_schema.user_profiles;
