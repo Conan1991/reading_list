@@ -12,32 +12,22 @@ Content-Type: application/json
   "password": "secret123"
 }
 
-> {%
-    client.global.set("userId", response.body.id);
-%}
-
-### Get user by ID
-GET http://localhost:8081/api/users/{{userId}}
-
-### Get user DTO (inter-service endpoint)
-GET http://localhost:8081/api/users/{{userId}}/dto
+### Get admin
+GET http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001
 
 ### Get all users
 GET http://localhost:8081/api/users
 
+### Get user
+GET http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001/dto
+
 ### Update user (stub)
-PUT http://localhost:8081/api/users/{{userId}}
+PUT http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001
 Content-Type: application/json
 
 {
-  "username": "johndoe_updated"
+  "username": "admin_updated"
 }
-
-### Delete user (stub)
-DELETE http://localhost:8081/api/users/{{userId}}
-
-### User profile (stub)
-GET http://localhost:8081/api/users/{{userId}}/profile
 
 ### Swagger UI
 GET http://localhost:8081/swagger-ui/index.html
@@ -46,24 +36,25 @@ GET http://localhost:8081/swagger-ui/index.html
 ### CATALOG SERVICE (port 8082)
 ### ============================
 
-### Create book (stub)
+### Create book — admin creates, triggers BookCreatedEvent → notification saved in user-service
 POST http://localhost:8082/api/books
 Content-Type: application/json
 
 {
   "title": "Clean Code",
   "author": "Robert C. Martin",
-  "description": "A Handbook of Agile Software Craftsmanship"
+  "description": "A Handbook of Agile Software Craftsmanship",
+  "createdByUserId": "a0000000-0000-0000-0000-000000000001"
 }
 
-### Get all books (returns empty list)
+### Get all books
 GET http://localhost:8082/api/books
 
-### Get book by ID (stub)
-GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001
+### Get book by ID — paste ID from POST response
+GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000000
 
-### Create edition (stub)
-POST http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001/editions
+### Create edition (stub) — paste bookId from POST /api/books response
+POST http://localhost:8082/api/books/00000000-0000-0000-0000-000000000000/editions
 Content-Type: application/json
 
 {
@@ -74,48 +65,41 @@ Content-Type: application/json
   "format": "PAPERBACK"
 }
 
-### Get editions (returns empty list)
-GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000001/editions
-
-### Swagger UI
-GET http://localhost:8082/swagger-ui/index.html
+### Get editions (stub)
+GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000000/editions
 
 ### ============================
 ### SHELF SERVICE (port 8083)
 ### ============================
 
-### Create shelf (FULLY IMPLEMENTED — calls user-service to validate userId)
+### Create shelf
 POST http://localhost:8083/api/shelves
 Content-Type: application/json
 
 {
-  "userId": "{{userId}}",
+  "userId": "a0000000-0000-0000-0000-000000000001",
   "name": "Favourites",
   "description": "My favourite books",
   "isPublic": true
 }
 
-> {%
-    client.global.set("shelfId", response.body.id);
-%}
-
-### Create sub-shelf (child of the shelf above)
+### Create sub-shelf
 POST http://localhost:8083/api/shelves
 Content-Type: application/json
 
 {
-  "userId": "{{userId}}",
+  "userId": "a0000000-0000-0000-0000-000000000001",
   "name": "Programming",
   "description": "Programming books",
-  "parentId": "{{shelfId}}",
+  "parentId": "00000000-0000-0000-0000-000000000000",
   "isPublic": true
 }
 
 ### Get shelf by ID
-GET http://localhost:8083/api/shelves/{{shelfId}}
+GET http://localhost:8083/api/shelves/00000000-0000-0000-0000-000000000000
 
-### Get user's shelves
-GET http://localhost:8083/api/shelves/user/{{userId}}
+### Get all shelves for admin
+GET http://localhost:8083/api/shelves/user/a0000000-0000-0000-0000-000000000001
 
 ### Create shelf with non-existent user (should return 404)
 POST http://localhost:8083/api/shelves
@@ -126,61 +110,3 @@ Content-Type: application/json
   "name": "Will Fail",
   "description": "This should fail because user does not exist"
 }
-
-### Swagger UI
-GET http://localhost:8083/swagger-ui/index.html
-
-### ============================
-### LIBRARY SERVICE (port 8084)
-### ============================
-
-### Add book to library (stub)
-POST http://localhost:8084/api/user-books
-Content-Type: application/json
-
-{
-  "userId": "{{userId}}",
-  "editionId": "00000000-0000-0000-0000-000000000001",
-  "status": "WANT_TO_READ"
-}
-
-### Get user's books (returns empty list)
-GET http://localhost:8084/api/user-books/user/{{userId}}
-
-### Create reading session (stub)
-POST http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/sessions
-Content-Type: application/json
-
-{
-  "startedAt": "2025-01-01",
-  "finishedAt": "2025-01-15",
-  "rating": 9,
-  "notes": "Great read"
-}
-
-### Get reading sessions (returns empty list)
-GET http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/sessions
-
-### Log reading progress (stub)
-POST http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/progress
-Content-Type: application/json
-
-{
-  "pagesRead": 50,
-  "notes": "Finished chapter 3"
-}
-
-### Get progress (returns empty list)
-GET http://localhost:8084/api/user-books/00000000-0000-0000-0000-000000000001/progress
-
-### Swagger UI
-GET http://localhost:8084/swagger-ui/index.html
-
-### ============================
-### INTEGRATION TEST SCENARIO
-### ============================
-### 1. Run "Create user" (saves userId)
-### 2. Run "Create shelf" (uses userId, saves shelfId)
-### 3. Run "Create sub-shelf" (uses userId + shelfId)
-### 4. Run "Get user's shelves" to verify
-### 5. Run "Create shelf with non-existent user" to verify error handling

@@ -1,0 +1,6 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0.0.2
+      author: v.doronin
+  - include:
+      file: db/changes/sql/002-create-notifications.sql

@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.readinglist.shared.exception.EntityNotFoundException;
-import ru.readinglist.shared.exception.ServiceUnavailableException;
 import ru.readinglist.shelf.client.UserServiceClient;
 import ru.readinglist.shelf.dto.CreateShelfRequest;
 import ru.readinglist.shelf.dto.ShelfResponse;
