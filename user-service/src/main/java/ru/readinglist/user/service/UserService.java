@@ -1,6 +1,7 @@
 package ru.readinglist.user.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.readinglist.shared.dto.UserDto;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -26,7 +28,8 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
-        // Collect all duplicate violations at once using Stream API
+        log.info("Creating user: username={}, email={}", request.username(), request.email());
+
         List<String> violations = Stream.of(
                 userRepository.existsByUsername(request.username()) ? "Username '%s' already taken".formatted(request.username()) : null,
                 userRepository.existsByEmail(request.email()) ? "Email '%s' already registered".formatted(request.email()) : null
@@ -39,10 +42,13 @@ public class UserService {
         User user = userMapper.toEntity(request);
         user.setPasswordHash(request.password());
 
-        return userMapper.toResponse(userRepository.save(user));
+        var saved = userRepository.save(user);
+        log.info("User created: id={}", saved.getId());
+        return userMapper.toResponse(saved);
     }
 
     public UserResponse getUserById(UUID id) {
+        log.info("Fetching user by id={}", id);
         return userRepository.findById(id)
                 .map(userMapper::toResponse)
                 .orElseThrow(() -> new EntityNotFoundException("User", id));

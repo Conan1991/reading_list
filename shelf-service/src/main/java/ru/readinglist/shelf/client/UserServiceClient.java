@@ -24,6 +24,7 @@ public class UserServiceClient {
     }
 
     public UserDto getUserById(UUID userId) {
+        log.info("Requesting user from user-service: userId={}", userId);
         return restClient.get()
                 .uri("/api/users/{id}/dto", userId)
                 .retrieve()
