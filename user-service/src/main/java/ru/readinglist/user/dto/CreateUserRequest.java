@@ -13,7 +13,7 @@ public record CreateUserRequest(
         @Schema(description = "Email address", example = "john@example.com")
         @NotBlank @Email String email,
 
-        @Schema(description = "Password (stored as-is, min 4 chars)", example = "secret123", minLength = 4)
+        @Schema(description = " user Password", example = "123", minLength = 4)
         @NotBlank @Size(min = 4, max = 255) String password
 ) {
 }

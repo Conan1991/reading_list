@@ -1,0 +1,40 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram id="0aN6U2QXjfAlA_lR9PTH" name="Страница-1">
+    <mxGraphModel dx="946" dy="662" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" value="Context Diagram" vertex="1">
+          <mxGeometry height="40" width="800" x="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="person1" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontSize=12;" value="&lt;b&gt;Пользователь&lt;/b&gt;&lt;br&gt;&lt;br&gt;Управляет книгами,&lt;br&gt;полками и профилем" vertex="1">
+          <mxGeometry height="180" width="200" x="627" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sys1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;fontColor=#ffffff;strokeColor=#0B4884;fontSize=12;arcSize=5;" value="&lt;b&gt;Reading List&lt;/b&gt;&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;Микросервисное приложение.&lt;br&gt;Каталог книг, полки,&lt;br&gt;управление пользователями." vertex="1">
+          <mxGeometry height="160" width="300" x="577" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="sys2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C6C6C;fontColor=#ffffff;strokeColor=#4A4A4A;fontSize=12;arcSize=5;" value="&lt;b&gt;PostgreSQL 16&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Единая БД.&lt;br&gt;Схемы: user_schema,&lt;br&gt;catalog_schema, shelf_schema." vertex="1">
+          <mxGeometry height="150" width="270" x="200" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="sys3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C6C6C;fontColor=#ffffff;strokeColor=#4A4A4A;fontSize=12;arcSize=5;" value="&lt;b&gt;Apache Kafka&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Асинхронный обмен&lt;br&gt;событиями между сервисами.&lt;br&gt;Режим KRaft." vertex="1">
+          <mxGeometry height="150" width="270" x="987" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="person1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1168BD;fontColor=#1168BD;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys1" value="REST API (HTTP/JSON)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="sys1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6C6C6C;fontColor=#6C6C6C;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys2" value="JDBC / Liquibase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="sys1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6C6C6C;fontColor=#6C6C6C;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys3" value="Produce / Consume events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;fontColor=#ffffff;strokeColor=#0B4884;fontSize=10;arcSize=5;" value="Целевая система" vertex="1">
+          <mxGeometry height="50" width="140" x="80" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C6C6C;fontColor=#ffffff;strokeColor=#4A4A4A;fontSize=10;arcSize=5;" value="Внешняя система" vertex="1">
+          <mxGeometry height="50" width="140" x="80" y="320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

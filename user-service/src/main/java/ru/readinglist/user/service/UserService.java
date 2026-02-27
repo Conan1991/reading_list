@@ -25,6 +25,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordHashService passwordHashService;
 
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
@@ -40,7 +41,7 @@ public class UserService {
         }
 
         User user = userMapper.toEntity(request);
-        user.setPasswordHash(request.password());
+        user.setPasswordHash(passwordHashService.hashPassword(request.password()));
 
         var saved = userRepository.save(user);
         log.info("User created: id={}", saved.getId());

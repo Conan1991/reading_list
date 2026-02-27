@@ -1,22 +1,24 @@
 package ru.readinglist.catalog.cache;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import ru.readinglist.catalog.dto.BookResponse;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * In-memory book cache backed by ConcurrentHashMap (java.util.concurrent).
- * Stores reference data to reduce DB round-trips on repeated reads.
+ * Abstract in-memory book cache. Subclasses supply the backing Map implementation.
+ * All cache logic lives here; Spring injects whichever subclass is annotated @Primary.
  */
 @Slf4j
-@Component
-public class BookCache {
+public abstract class BookCache {
 
-    private final ConcurrentHashMap<UUID, BookResponse> store = new ConcurrentHashMap<>();
+    private final Map<UUID, BookResponse> store;
+
+    protected BookCache(Map<UUID, BookResponse> store) {
+        this.store = store;
+    }
 
     public Optional<BookResponse> get(UUID id) {
         var result = Optional.ofNullable(store.get(id));

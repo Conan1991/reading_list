@@ -1,0 +1,1588 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.37360385853116806,
+            "scoreError" : 0.1022381230890092,
+            "scoreConfidence" : [
+                0.27136573544215886,
+                0.47584198162017727
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.27059467184566427,
+                "50.0" : 0.3746237748476222,
+                "90.0" : 0.462925765597994,
+                "95.0" : 0.46454208547465436,
+                "99.0" : 0.46454208547465436,
+                "99.9" : 0.46454208547465436,
+                "99.99" : 0.46454208547465436,
+                "99.999" : 0.46454208547465436,
+                "99.9999" : 0.46454208547465436,
+                "100.0" : 0.46454208547465436
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.27059467184566427,
+                    0.3524510624058862,
+                    0.44837888670805026,
+                    0.4333565303035659,
+                    0.39679648728935824
+                ],
+                [
+                    0.2974014067524371,
+                    0.33624671538290507,
+                    0.46454208547465436,
+                    0.4174680153232474,
+                    0.31880272382591185
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.009475514990436626,
+            "scoreError" : 0.00166014315134855,
+            "scoreConfidence" : [
+                0.007815371839088077,
+                0.011135658141785175
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.007829389423179376,
+                "50.0" : 0.009402679125563274,
+                "90.0" : 0.011130634736219811,
+                "95.0" : 0.011182470418051822,
+                "99.0" : 0.011182470418051822,
+                "99.9" : 0.011182470418051822,
+                "99.99" : 0.011182470418051822,
+                "99.999" : 0.011182470418051822,
+                "99.9999" : 0.011182470418051822,
+                "100.0" : 0.011182470418051822
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.009570080057162918,
+                    0.00923527819396363,
+                    0.010664113599731703,
+                    0.010544814928197543,
+                    0.007829389423179376
+                ],
+                [
+                    0.011182470418051822,
+                    0.00850317430266874,
+                    0.008786852755666373,
+                    0.00849319556690492,
+                    0.009945780658839252
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.4170216949473802,
+            "scoreError" : 0.06769971003189573,
+            "scoreConfidence" : [
+                0.34932198491548444,
+                0.4847214049792759
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.35446901811371145,
+                "50.0" : 0.40592249313484846,
+                "90.0" : 0.5009910257448174,
+                "95.0" : 0.5051769118274247,
+                "99.0" : 0.5051769118274247,
+                "99.9" : 0.5051769118274247,
+                "99.99" : 0.5051769118274247,
+                "99.999" : 0.5051769118274247,
+                "99.9999" : 0.5051769118274247,
+                "100.0" : 0.5051769118274247
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.3933751118435284,
+                    0.37441826902442454,
+                    0.4020863569614582,
+                    0.4156187888764746,
+                    0.45251101068694016
+                ],
+                [
+                    0.5051769118274247,
+                    0.4633180510013507,
+                    0.35446901811371145,
+                    0.39948480183025015,
+                    0.4097586293082387
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.17723903510513994,
+            "scoreError" : 0.024129582216913383,
+            "scoreConfidence" : [
+                0.15310945288822655,
+                0.20136861732205333
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.14125199271333916,
+                "50.0" : 0.1833119224875402,
+                "90.0" : 0.19408738293309494,
+                "95.0" : 0.19471814103675414,
+                "99.0" : 0.19471814103675414,
+                "99.9" : 0.19471814103675414,
+                "99.99" : 0.19471814103675414,
+                "99.999" : 0.19471814103675414,
+                "99.9999" : 0.19471814103675414,
+                "100.0" : 0.19471814103675414
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.18371754155264175,
+                    0.18346041163994534,
+                    0.18841056000016218,
+                    0.16912890447986634,
+                    0.19471814103675414
+                ],
+                [
+                    0.18631149437684164,
+                    0.18179750084272858,
+                    0.16043037107398525,
+                    0.14125199271333916,
+                    0.18316343333513505
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.0069144682235569395,
+            "scoreError" : 0.002293617122489448,
+            "scoreConfidence" : [
+                0.004620851101067492,
+                0.009208085346046387
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.005162753174417248,
+                "50.0" : 0.00686447485009746,
+                "90.0" : 0.008712453279153109,
+                "95.0" : 0.008713252353224432,
+                "99.0" : 0.008713252353224432,
+                "99.9" : 0.008713252353224432,
+                "99.99" : 0.008713252353224432,
+                "99.999" : 0.008713252353224432,
+                "99.9999" : 0.008713252353224432,
+                "100.0" : 0.008713252353224432
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.007568020688039369,
+                    0.008705261612511204,
+                    0.008713252353224432,
+                    0.008318411224326312,
+                    0.008199302263289038
+                ],
+                [
+                    0.005162753174417248,
+                    0.005313556573230516,
+                    0.0056255724942076545,
+                    0.00616092901215555,
+                    0.005377622840168075
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.0212885667789084,
+            "scoreError" : 0.005255154353986961,
+            "scoreConfidence" : [
+                0.016033412424921442,
+                0.02654372113289536
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.017261201835739946,
+                "50.0" : 0.02111587957650809,
+                "90.0" : 0.026530209599955706,
+                "95.0" : 0.026750642668702987,
+                "99.0" : 0.026750642668702987,
+                "99.9" : 0.026750642668702987,
+                "99.99" : 0.026750642668702987,
+                "99.999" : 0.026750642668702987,
+                "99.9999" : 0.026750642668702987,
+                "100.0" : 0.026750642668702987
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.02351063191455318,
+                    0.01747808240300431,
+                    0.019556791267085046,
+                    0.02439283558307042,
+                    0.02454631198123017
+                ],
+                [
+                    0.017261201835739946,
+                    0.017696873127284525,
+                    0.019017329122482288,
+                    0.022674967885931135,
+                    0.026750642668702987
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 1.0462668879271355,
+            "scoreError" : 0.1401588234608593,
+            "scoreConfidence" : [
+                0.9061080644662762,
+                1.1864257113879948
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.9010395944364363,
+                "50.0" : 1.0845269574028904,
+                "90.0" : 1.1416970073428065,
+                "95.0" : 1.1430614468273252,
+                "99.0" : 1.1430614468273252,
+                "99.9" : 1.1430614468273252,
+                "99.99" : 1.1430614468273252,
+                "99.999" : 1.1430614468273252,
+                "99.9999" : 1.1430614468273252,
+                "100.0" : 1.1430614468273252
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.9170533005970039,
+                    1.088092948485484,
+                    0.9353751032142326,
+                    1.0957631818928366,
+                    1.1430614468273252
+                ],
+                [
+                    1.1208103537582514,
+                    1.0809609663202968,
+                    1.1294170519821378,
+                    0.9010395944364363,
+                    1.0510949317573517
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.007586891699596988,
+            "scoreError" : 0.0010680388919234675,
+            "scoreConfidence" : [
+                0.00651885280767352,
+                0.008654930591520456
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.006470068460113972,
+                "50.0" : 0.007511990489586915,
+                "90.0" : 0.008601415704502414,
+                "95.0" : 0.008610210869996419,
+                "99.0" : 0.008610210869996419,
+                "99.9" : 0.008610210869996419,
+                "99.99" : 0.008610210869996419,
+                "99.999" : 0.008610210869996419,
+                "99.9999" : 0.008610210869996419,
+                "100.0" : 0.008610210869996419
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.007142384270666753,
+                    0.006470068460113972,
+                    0.006943885363876832,
+                    0.00728258195534708,
+                    0.00774139902382675
+                ],
+                [
+                    0.008018664166914108,
+                    0.007117322396378879,
+                    0.008020141273792736,
+                    0.008522259215056366,
+                    0.008610210869996419
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.08173424521340247,
+            "scoreError" : 0.026984909911846842,
+            "scoreConfidence" : [
+                0.05474933530155563,
+                0.10871915512524932
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.05825480824553233,
+                "50.0" : 0.07419014389303835,
+                "90.0" : 0.10676365833106376,
+                "95.0" : 0.10707220316287927,
+                "99.0" : 0.10707220316287927,
+                "99.9" : 0.10707220316287927,
+                "99.99" : 0.10707220316287927,
+                "99.999" : 0.10707220316287927,
+                "99.9999" : 0.10707220316287927,
+                "100.0" : 0.10707220316287927
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.10302018488606354,
+                    0.0734524721225933,
+                    0.09102691233339814,
+                    0.10707220316287927,
+                    0.10398675484472415
+                ],
+                [
+                    0.06790059763382825,
+                    0.05825480824553233,
+                    0.06812839014338559,
+                    0.0749278156634834,
+                    0.0695723130981368
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.020881289322460757,
+            "scoreError" : 0.0028651496657634504,
+            "scoreConfidence" : [
+                0.018016139656697308,
+                0.023746438988224206
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.016617981764085236,
+                "50.0" : 0.020683796362596384,
+                "90.0" : 0.022964235256395647,
+                "95.0" : 0.022979690398075448,
+                "99.0" : 0.022979690398075448,
+                "99.9" : 0.022979690398075448,
+                "99.99" : 0.022979690398075448,
+                "99.999" : 0.022979690398075448,
+                "99.9999" : 0.022979690398075448,
+                "100.0" : 0.022979690398075448
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.022979690398075448,
+                    0.02012026968046802,
+                    0.02232349793538981,
+                    0.022279806247143645,
+                    0.022825138981277443
+                ],
+                [
+                    0.020403165939979977,
+                    0.016617981764085236,
+                    0.020297820490573902,
+                    0.020964426785212792,
+                    0.02000109500240131
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.003593802415479577,
+            "scoreError" : 6.096210235766924E-4,
+            "scoreConfidence" : [
+                0.0029841813919028845,
+                0.004203423439056269
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.0030120685639787254,
+                "50.0" : 0.0037611009212260736,
+                "90.0" : 0.004147570485882126,
+                "95.0" : 0.004164630307239351,
+                "99.0" : 0.004164630307239351,
+                "99.9" : 0.004164630307239351,
+                "99.99" : 0.004164630307239351,
+                "99.999" : 0.004164630307239351,
+                "99.9999" : 0.004164630307239351,
+                "100.0" : 0.004164630307239351
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.0039940320936671,
+                    0.003234284516471763,
+                    0.00373167984043833,
+                    0.004164630307239351,
+                    0.00383851816672747
+                ],
+                [
+                    0.0037905220020138177,
+                    0.0030120685639787254,
+                    0.003813313223412456,
+                    0.0031631114718110678,
+                    0.0031958639690356926
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "thrpt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 0.027033497684292446,
+            "scoreError" : 0.005051078170714977,
+            "scoreConfidence" : [
+                0.02198241951357747,
+                0.03208457585500742
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.020663227903519706,
+                "50.0" : 0.026794150038143873,
+                "90.0" : 0.03212952915023204,
+                "95.0" : 0.03229953011597995,
+                "99.0" : 0.03229953011597995,
+                "99.9" : 0.03229953011597995,
+                "99.99" : 0.03229953011597995,
+                "99.999" : 0.03229953011597995,
+                "99.9999" : 0.03229953011597995,
+                "100.0" : 0.03229953011597995
+            },
+            "scoreUnit" : "ops/ns",
+            "rawData" : [
+                [
+                    0.030599520458500867,
+                    0.02549588801693228,
+                    0.03229953011597995,
+                    0.029880613543086874,
+                    0.025430137616505883
+                ],
+                [
+                    0.02463190594258676,
+                    0.020663227903519706,
+                    0.026780789191140412,
+                    0.02774585316952437,
+                    0.02680751088514733
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 9.755400195910145,
+            "scoreError" : 1.584875474771951,
+            "scoreConfidence" : [
+                8.170524721138193,
+                11.340275670682097
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8.580925004145755,
+                "50.0" : 9.291402106787729,
+                "90.0" : 11.230004006683368,
+                "95.0" : 11.234582928342089,
+                "99.0" : 11.234582928342089,
+                "99.9" : 11.234582928342089,
+                "99.99" : 11.234582928342089,
+                "99.999" : 11.234582928342089,
+                "99.9999" : 11.234582928342089,
+                "100.0" : 11.234582928342089
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    8.829781738684282,
+                    10.924681614673355,
+                    9.37776659605295,
+                    11.188793711754881,
+                    10.292160993042708
+                ],
+                [
+                    8.808723603879272,
+                    11.234582928342089,
+                    9.205037617522507,
+                    9.111548151003666,
+                    8.580925004145755
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 532.9976718643059,
+            "scoreError" : 130.11055009731453,
+            "scoreConfidence" : [
+                402.8871217669913,
+                663.1082219616204
+            ],
+            "scorePercentiles" : {
+                "0.0" : 381.6237512797483,
+                "50.0" : 563.5908184269977,
+                "90.0" : 640.9909147141957,
+                "95.0" : 643.951075279935,
+                "99.0" : 643.951075279935,
+                "99.9" : 643.951075279935,
+                "99.99" : 643.951075279935,
+                "99.999" : 643.951075279935,
+                "99.9999" : 643.951075279935,
+                "100.0" : 643.951075279935
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    381.6237512797483,
+                    410.96651767302666,
+                    476.3371728414179,
+                    515.9376137737587,
+                    572.6416734348222
+                ],
+                [
+                    643.951075279935,
+                    557.9932456383522,
+                    614.3494696225416,
+                    586.9878078838133,
+                    569.1883912156433
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.evict",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 12.9125059593211,
+            "scoreError" : 2.949611206569704,
+            "scoreConfidence" : [
+                9.962894752751396,
+                15.862117165890805
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.275668577050281,
+                "50.0" : 12.679033738192656,
+                "90.0" : 15.96936208668027,
+                "95.0" : 16.044214296839975,
+                "99.0" : 16.044214296839975,
+                "99.9" : 16.044214296839975,
+                "99.99" : 16.044214296839975,
+                "99.999" : 16.044214296839975,
+                "99.9999" : 16.044214296839975,
+                "100.0" : 16.044214296839975
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    13.605889730578767,
+                    12.699326721723002,
+                    14.449734164548747,
+                    15.295692195242932,
+                    16.044214296839975
+                ],
+                [
+                    12.65874075466231,
+                    11.57844751343112,
+                    10.275668577050281,
+                    10.360544273089422,
+                    12.156801366044453
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 28.876603509248234,
+            "scoreError" : 4.168796562670712,
+            "scoreConfidence" : [
+                24.70780694657752,
+                33.04540007191895
+            ],
+            "scorePercentiles" : {
+                "0.0" : 26.34947712786865,
+                "50.0" : 27.87757233658641,
+                "90.0" : 32.97785483666707,
+                "95.0" : 33.00597160123037,
+                "99.0" : 33.00597160123037,
+                "99.9" : 33.00597160123037,
+                "99.99" : 33.00597160123037,
+                "99.999" : 33.00597160123037,
+                "99.9999" : 33.00597160123037,
+                "100.0" : 33.00597160123037
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    26.67487445830477,
+                    27.336775574299036,
+                    32.724803955597395,
+                    28.895349656427996,
+                    32.30123065924681
+                ],
+                [
+                    26.595259932505243,
+                    26.34947712786865,
+                    28.418369098873782,
+                    33.00597160123037,
+                    26.463923028128253
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 678.5663772492438,
+            "scoreError" : 75.54412527828859,
+            "scoreConfidence" : [
+                603.0222519709553,
+                754.1105025275324
+            ],
+            "scorePercentiles" : {
+                "0.0" : 605.1960988429205,
+                "50.0" : 691.3030946792046,
+                "90.0" : 740.416032817369,
+                "95.0" : 740.6025753050735,
+                "99.0" : 740.6025753050735,
+                "99.9" : 740.6025753050735,
+                "99.99" : 740.6025753050735,
+                "99.999" : 740.6025753050735,
+                "99.9999" : 740.6025753050735,
+                "100.0" : 740.6025753050735
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    697.0971192330044,
+                    655.6905046755927,
+                    704.0742643777695,
+                    716.2647956164974,
+                    740.6025753050735
+                ],
+                [
+                    685.5090701254048,
+                    738.7371504280281,
+                    626.76144203279,
+                    615.7307518553582,
+                    605.1960988429205
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getHit",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 171.41650514919291,
+            "scoreError" : 30.864198047377496,
+            "scoreConfidence" : [
+                140.55230710181542,
+                202.2807031965704
+            ],
+            "scorePercentiles" : {
+                "0.0" : 142.96061214194035,
+                "50.0" : 176.42223078714852,
+                "90.0" : 200.53615260297707,
+                "95.0" : 202.0013798613645,
+                "99.0" : 202.0013798613645,
+                "99.9" : 202.0013798613645,
+                "99.99" : 202.0013798613645,
+                "99.999" : 202.0013798613645,
+                "99.9999" : 202.0013798613645,
+                "100.0" : 202.0013798613645
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    147.06325381000212,
+                    179.0427155935536,
+                    173.80174598074342,
+                    151.58809714273968,
+                    142.96061214194035
+                ],
+                [
+                    156.53417291307176,
+                    186.76780976960833,
+                    202.0013798613645,
+                    187.0561570014153,
+                    187.34910727749002
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.6931635363797755,
+            "scoreError" : 0.43194585708477695,
+            "scoreConfidence" : [
+                2.2612176792949983,
+                3.1251093934645526
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.3863976036062757,
+                "50.0" : 2.733267643916772,
+                "90.0" : 3.286186181620878,
+                "95.0" : 3.3330731845996917,
+                "99.0" : 3.3330731845996917,
+                "99.9" : 3.3330731845996917,
+                "99.99" : 3.3330731845996917,
+                "99.999" : 3.3330731845996917,
+                "99.9999" : 3.3330731845996917,
+                "100.0" : 3.3330731845996917
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.7291151164087615,
+                    2.7374201714247826,
+                    3.3330731845996917,
+                    2.3863976036062757,
+                    2.401188860456942
+                ],
+                [
+                    2.4486440080450067,
+                    2.4913654081802385,
+                    2.864203154811554,
+                    2.7483337448838165,
+                    2.791894111380686
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 485.2400502097489,
+            "scoreError" : 64.02058600977426,
+            "scoreConfidence" : [
+                421.21946419997465,
+                549.2606362195231
+            ],
+            "scorePercentiles" : {
+                "0.0" : 419.2720231031817,
+                "50.0" : 508.0246651037676,
+                "90.0" : 521.0925297003255,
+                "95.0" : 521.1235761451686,
+                "99.0" : 521.1235761451686,
+                "99.9" : 521.1235761451686,
+                "99.99" : 521.1235761451686,
+                "99.999" : 521.1235761451686,
+                "99.9999" : 521.1235761451686,
+                "100.0" : 521.1235761451686
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    521.1235761451686,
+                    514.5029537931863,
+                    421.5036577036816,
+                    443.4817074714234,
+                    419.2720231031817
+                ],
+                [
+                    473.77785247478124,
+                    520.8131116967373,
+                    517.0698966481237,
+                    519.3093466468565,
+                    501.5463764143489
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.getMiss",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 31.07609922843517,
+            "scoreError" : 12.228414909505503,
+            "scoreConfidence" : [
+                18.847684318929666,
+                43.30451413794067
+            ],
+            "scorePercentiles" : {
+                "0.0" : 22.297167386409622,
+                "50.0" : 30.285805031966962,
+                "90.0" : 42.041937799574974,
+                "95.0" : 42.193311396425635,
+                "99.0" : 42.193311396425635,
+                "99.9" : 42.193311396425635,
+                "99.99" : 42.193311396425635,
+                "99.999" : 42.193311396425635,
+                "99.9999" : 42.193311396425635,
+                "100.0" : 42.193311396425635
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    42.193311396425635,
+                    38.86607381886784,
+                    35.28096541096059,
+                    35.152145210797734,
+                    40.679575427919005
+                ],
+                [
+                    24.09729453967276,
+                    24.385771917225195,
+                    22.297167386409622,
+                    22.38922232293719,
+                    25.41946485313619
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 190.52542417305511,
+            "scoreError" : 20.780663730426134,
+            "scoreConfidence" : [
+                169.74476044262897,
+                211.30608790348126
+            ],
+            "scorePercentiles" : {
+                "0.0" : 173.5982242459641,
+                "50.0" : 187.1597820130829,
+                "90.0" : 216.30989500321866,
+                "95.0" : 216.78022736390105,
+                "99.0" : 216.78022736390105,
+                "99.9" : 216.78022736390105,
+                "99.99" : 216.78022736390105,
+                "99.999" : 216.78022736390105,
+                "99.9999" : 216.78022736390105,
+                "100.0" : 216.78022736390105
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    192.31295282995853,
+                    212.076903757077,
+                    190.72165983116136,
+                    173.5982242459641,
+                    185.454191641803
+                ],
+                [
+                    182.5013872682982,
+                    216.78022736390105,
+                    181.54613748777098,
+                    181.39718492025415,
+                    188.8653723843628
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "SynchronizedHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 1241.1461051261485,
+            "scoreError" : 204.56457108435922,
+            "scoreConfidence" : [
+                1036.5815340417894,
+                1445.7106762105077
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1061.978657946905,
+                "50.0" : 1234.327952646176,
+                "90.0" : 1466.3703305083252,
+                "95.0" : 1466.5373213769735,
+                "99.0" : 1466.5373213769735,
+                "99.9" : 1466.5373213769735,
+                "99.99" : 1466.5373213769735,
+                "99.999" : 1466.5373213769735,
+                "99.9999" : 1466.5373213769735,
+                "100.0" : 1466.5373213769735
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1230.1380897401475,
+                    1061.978657946905,
+                    1218.699057705746,
+                    1140.4179056404193,
+                    1096.7227509119039
+                ],
+                [
+                    1254.4724379350982,
+                    1238.5178155522049,
+                    1464.8674126904898,
+                    1466.5373213769735,
+                    1239.1096017615967
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.readinglist.catalog.benchmark.BookCacheBenchmark.put",
+        "mode" : "avgt",
+        "threads" : 4,
+        "forks" : 2,
+        "jvm" : "C:\\Users\\spell\\.jdks\\liberica-full-22.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF8",
+            "-javaagent:C:\\Users\\spell\\AppData\\Local\\Programs\\IntelliJ IDEA\\lib\\idea_rt.jar=50646",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        ],
+        "jdkVersion" : "22.0.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "22.0.1+12",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "3 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "cacheType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 186.66997355191586,
+            "scoreError" : 35.62270021427953,
+            "scoreConfidence" : [
+                151.04727333763634,
+                222.29267376619538
+            ],
+            "scorePercentiles" : {
+                "0.0" : 159.64626341117057,
+                "50.0" : 181.05743583148575,
+                "90.0" : 223.33523748614,
+                "95.0" : 223.73426276394758,
+                "99.0" : 223.73426276394758,
+                "99.9" : 223.73426276394758,
+                "99.99" : 223.73426276394758,
+                "99.999" : 223.73426276394758,
+                "99.9999" : 223.73426276394758,
+                "100.0" : 223.73426276394758
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    219.7440099858717,
+                    177.1975418811281,
+                    159.64626341117057,
+                    184.91732978184342,
+                    208.3465729068948
+                ],
+                [
+                    190.41614063830266,
+                    160.58211178786755,
+                    165.8664788025663,
+                    176.2490235595659,
+                    223.73426276394758
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

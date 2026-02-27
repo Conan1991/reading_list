@@ -18,9 +18,6 @@ GET http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001
 ### Get all users
 GET http://localhost:8081/api/users
 
-### Get user
-GET http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001/dto
-
 ### Update user (stub)
 PUT http://localhost:8081/api/users/a0000000-0000-0000-0000-000000000001
 Content-Type: application/json
@@ -36,7 +33,7 @@ GET http://localhost:8081/swagger-ui/index.html
 ### CATALOG SERVICE (port 8082)
 ### ============================
 
-### Create book — admin creates, triggers BookCreatedEvent → notification saved in user-service
+### Create book — triggers BookCreatedEvent → notification in user-service
 POST http://localhost:8082/api/books
 Content-Type: application/json
 
@@ -65,14 +62,17 @@ Content-Type: application/json
   "format": "PAPERBACK"
 }
 
-### Get editions (stub)
+### Get editions
 GET http://localhost:8082/api/books/00000000-0000-0000-0000-000000000000/editions
+
+### Swagger UI
+GET http://localhost:8082/swagger-ui/index.html
 
 ### ============================
 ### SHELF SERVICE (port 8083)
 ### ============================
 
-### Create shelf
+### Create shelf (root)
 POST http://localhost:8083/api/shelves
 Content-Type: application/json
 
@@ -83,7 +83,7 @@ Content-Type: application/json
   "isPublic": true
 }
 
-### Create sub-shelf
+### Create sub-shelf — paste parentId from shelf creation above
 POST http://localhost:8083/api/shelves
 Content-Type: application/json
 
@@ -101,12 +101,20 @@ GET http://localhost:8083/api/shelves/00000000-0000-0000-0000-000000000000
 ### Get all shelves for admin
 GET http://localhost:8083/api/shelves/user/a0000000-0000-0000-0000-000000000001
 
-### Create shelf with non-existent user (should return 404)
-POST http://localhost:8083/api/shelves
-Content-Type: application/json
+### List books on shelf — paste shelfId
+GET http://localhost:8083/api/shelves/00000000-0000-0000-0000-000000000000/books
 
-{
-  "userId": "00000000-0000-0000-0000-000000000999",
-  "name": "Will Fail",
-  "description": "This should fail because user does not exist"
-}
+### Add book to shelf — paste shelfId and bookId (from catalog-service)
+POST http://localhost:8083/api/shelves/5d2a585f-cd6d-4e19-9223-51c67cb6f2c8/books/3cc2d3b3-c55d-4693-913d-80021ff9134b
+
+### Export all admin shelves with books (auto-generated file name)
+GET http://localhost:8083/api/shelves/user/a0000000-0000-0000-0000-000000000001/export
+
+### Export all admin shelves with books (custom file name)
+GET http://localhost:8083/api/shelves/user/a0000000-0000-0000-0000-000000000001/export?fileName=shelves-admin-export.jsonl
+
+### Actuator / Prometheus metrics
+GET http://localhost:8083/actuator/prometheus
+
+### Swagger UI
+GET http://localhost:8083/swagger-ui/index.html

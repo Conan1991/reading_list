@@ -95,11 +95,22 @@ services:
         MODULE_NAME: shelf-service
     ports:
       - "8083:8083"
+      - "9011:9011"
+    volumes:
+      - ./data/shelf-io:/app/data/shelf-io
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reading_list
       SPRING_DATASOURCE_USERNAME: reading_list
       SPRING_DATASOURCE_PASSWORD: 123
       SERVICES_USER_URL: http://user-service:8081
+      JAVA_TOOL_OPTIONS: >-
+        -Dcom.sun.management.jmxremote
+        -Dcom.sun.management.jmxremote.port=9011
+        -Dcom.sun.management.jmxremote.rmi.port=9011
+        -Dcom.sun.management.jmxremote.local.only=false
+        -Dcom.sun.management.jmxremote.authenticate=false
+        -Dcom.sun.management.jmxremote.ssl=false
+        -Djava.rmi.server.hostname=localhost
     depends_on:
       postgres:
         condition: service_healthy
@@ -108,8 +119,35 @@ services:
     networks:
       - reading-list
 
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - reading-list
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    networks:
+      - reading-list
+
 volumes:
   postgres-data:
+  prometheus-data:
+  grafana-data:
 
 networks:
   reading-list:
