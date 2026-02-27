@@ -57,12 +57,14 @@ management:
 
 resilience4j:
   ratelimiter:
+    rate-limiter-aspect-order: 1
     instances:
       createShelf:
         limit-for-period: 100
         limit-refresh-period: 1m
         timeout-duration: 0
   circuitbreaker:
+    circuit-breaker-aspect-order: 2
     instances:
       createShelf:
         sliding-window-type: TIME_BASED

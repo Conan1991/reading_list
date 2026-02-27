@@ -44,8 +44,8 @@ public class ShelfController {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @ApiResponse(responseCode = "503", description = "user-service unavailable or circuit breaker is open",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @CircuitBreaker(name = "createShelf")
     @RateLimiter(name = "createShelf")
+    @CircuitBreaker(name = "createShelf")
     @PostMapping
     public ResponseEntity<ShelfResponse> createShelf(@Valid @RequestBody CreateShelfRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(shelfService.createShelf(request));

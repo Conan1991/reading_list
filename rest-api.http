@@ -38,9 +38,9 @@ POST http://localhost:8082/api/books
 Content-Type: application/json
 
 {
-  "title": "Clean Code",
-  "author": "Robert C. Martin",
-  "description": "A Handbook of Agile Software Craftsmanship",
+  "title": "Два капитана",
+  "author": "Вениамина Каверина",
+  "description": "приключенческий роман",
   "createdByUserId": "a0000000-0000-0000-0000-000000000001"
 }
 
@@ -78,7 +78,7 @@ Content-Type: application/json
 
 {
   "userId": "a0000000-0000-0000-0000-000000000001",
-  "name": "Favourites",
+  "name": "Моя полка",
   "description": "My favourite books",
   "isPublic": true
 }
