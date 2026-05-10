@@ -35,6 +35,8 @@ logging:
   level:
     ru.readinglist: DEBUG
     org.hibernate.SQL: DEBUG
+    org.apache.kafka.clients: WARN
+    org.apache.kafka.common: WARN
 
 springdoc:
   api-docs:
