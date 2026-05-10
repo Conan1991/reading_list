@@ -1,15 +1,15 @@
 package ru.readinglist.catalog.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.common.serialization.StringSerializer;
-import org.springframework.boot.autoconfigure.kafka.KafkaProperties;
+import org.springframework.boot.kafka.autoconfigure.KafkaProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
-import org.springframework.kafka.support.serializer.JsonSerializer;
+import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
 import ru.readinglist.shared.event.BookCreatedEvent;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 public class KafkaProducerConfig {
@@ -17,10 +17,10 @@ public class KafkaProducerConfig {
     @Bean
     public ProducerFactory<String, BookCreatedEvent> producerFactory(
             KafkaProperties kafkaProperties,
-            ObjectMapper objectMapper) {
-        var props = kafkaProperties.buildProducerProperties(null);
-        // Use Spring-managed ObjectMapper to properly handle LocalDateTime via JavaTimeModule
-        var serializer = new JsonSerializer<BookCreatedEvent>(objectMapper);
+            JsonMapper jsonMapper) {
+        var props = kafkaProperties.buildProducerProperties();
+        // Use Spring-managed JsonMapper to properly handle LocalDateTime via JavaTimeModule
+        var serializer = new JacksonJsonSerializer<BookCreatedEvent>(jsonMapper);
         return new DefaultKafkaProducerFactory<>(props, new StringSerializer(), serializer);
     }
 

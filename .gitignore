@@ -32,6 +32,9 @@ build/
 ### VS Code ###
 .vscode/
 
+### Claude Code ###
+.claude/settings.local.json
+
 ### Docker load test results ###
 loadtest-results/
 Usersspell.m2repository

@@ -1,15 +1,15 @@
 package ru.readinglist.user.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.springframework.boot.autoconfigure.kafka.KafkaProperties;
+import org.springframework.boot.kafka.autoconfigure.KafkaProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
-import org.springframework.kafka.support.serializer.JsonDeserializer;
+import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 import ru.readinglist.shared.event.BookCreatedEvent;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 public class KafkaConsumerConfig {
@@ -17,10 +17,10 @@ public class KafkaConsumerConfig {
     @Bean
     public ConsumerFactory<String, BookCreatedEvent> consumerFactory(
             KafkaProperties kafkaProperties,
-            ObjectMapper objectMapper) {
-        var props = kafkaProperties.buildConsumerProperties(null);
+            JsonMapper jsonMapper) {
+        var props = kafkaProperties.buildConsumerProperties();
         // useTypeHeaders=false: deserialize directly to BookCreatedEvent without type headers
-        var deserializer = new JsonDeserializer<>(BookCreatedEvent.class, objectMapper, false);
+        var deserializer = new JacksonJsonDeserializer<>(BookCreatedEvent.class, jsonMapper, false);
         return new DefaultKafkaConsumerFactory<>(props, new StringDeserializer(), deserializer);
     }
 

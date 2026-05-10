@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(xargs grep -l \"RateLimiter\\\\|CircuitBreaker\\\\|rateLimiter\\\\|circuitBreaker\")",
-      "Bash(xargs grep -l \"resilience4j\\\\|rate-limiter\\\\|circuit-breaker\")"
-    ]
-  }
-}

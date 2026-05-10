@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 ARG MODULE_NAME
 WORKDIR /build
 
@@ -14,7 +14,7 @@ COPY . .
 
 RUN mvn package -pl ${MODULE_NAME} -am -DskipTests -B
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 ARG MODULE_NAME
 WORKDIR /app
 
